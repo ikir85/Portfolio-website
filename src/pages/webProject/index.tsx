@@ -13,7 +13,7 @@ const techStack = [
   "React",
   "Twig",
   "WordPress",
-  "Woocomerce",
+  "WooCommerce",
   "Elementor",
   "Bolt CMS",
   "Payload CMS",
@@ -80,7 +80,7 @@ export default function WebProject() {
               <ProjectInfo
                 title="Les Archives — Site e-commerce"
                 projectLink="https://lesarchives.net/"
-                techno="Custom Theme WordPress · Elementor · Woocomerce · Stripe · Tailwind · JS"
+                techno="Custom Theme WordPress · Elementor · WooCommerce · Stripe · Tailwind · JS"
               />
             </li>
           </ul>

@@ -3,6 +3,12 @@ import { useAccordion } from "../../components/context/AccordionContext";
 import { ThemeContext } from "../../components/context/themeContext";
 import AccordionHPContent from "./accordionHPContent";
 import PhotoSiteLink from "../../components/Links/PhotoSiteLink";
+import DownloadLink from "../../components/Links/DowlnloadLink";
+import pdfCV from "../../assets/pdf/CV_Ndinga_11_26.pdf";
+
+// Lien du CV, en dernier point du bloc Web : texte blanc souligné (fond bleu en mobile, panneau coloré sur ordinateur)
+const cvButtonClass =
+  "inline-flex items-center gap-2 self-start font-inter text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 transition-colors duration-200 hover:decoration-white";
 
 interface AccordionPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   index: number;
@@ -197,7 +203,14 @@ export default function Accordion() {
             "Git · Figma · Docker · Bolt CMS",
           ]}
           accent
-        />
+        >
+          <DownloadLink
+            className={cvButtonClass}
+            fileName="CV_Riki_Ndinga.pdf"
+            showIcon={false}
+            fileUrl={pdfCV}
+          />
+        </MobileSection>
         <MobileSection
           number="02"
           title="Photographie"
@@ -325,7 +338,7 @@ export default function Accordion() {
                     "Tailwind",
                     "PHP / Twig",
                     "WordPress",
-                    "Woocomerce",
+                    "WooCommerce",
                     "Elementor",
                   ].map((s) => (
                     <span
@@ -358,6 +371,12 @@ export default function Accordion() {
                   ))}
                 </div>
               </div>
+              <DownloadLink
+                className={cvButtonClass}
+                fileName="CV_Riki_Ndinga.pdf"
+                showIcon={false}
+                fileUrl={pdfCV}
+              />
             </div>
           </AccordionHPContent>
         </AccordionPanel>

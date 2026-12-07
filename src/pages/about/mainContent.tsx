@@ -1,3 +1,6 @@
+import pdfCV from "../../assets/pdf/CV_Ndinga_11_26.pdf";
+import DownloadLink from "../../components/Links/DowlnloadLink";
+
 const skillsMastered = [
   "HTML5 / CSS3",
   "Tailwind",
@@ -29,6 +32,15 @@ export default function MainContent() {
         À propos
       </h1>
       <span className="accent-bar mb-8" />
+
+      {/* CV en mobile : la photo (et son bouton) n'y est pas affichée */}
+      <div className="mb-8 sm:hidden">
+        <DownloadLink
+          className="inline-flex items-center gap-2 font-inter text-sm font-semibold text-accent underline underline-offset-4"
+          fileName="CV_Riki_Ndinga.pdf"
+          fileUrl={pdfCV}
+        />
+      </div>
 
       {/* Profil */}
       <div className="mb-10 flex flex-col gap-4 font-inter text-sm leading-relaxed opacity-80">

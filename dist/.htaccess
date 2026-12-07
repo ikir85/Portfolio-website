@@ -9,3 +9,10 @@
   # Tout le reste → index.html (React Router gère les routes)
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# index.html jamais gardé en cache : après une mise en ligne, il pointe tout de suite vers les nouveaux fichiers.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

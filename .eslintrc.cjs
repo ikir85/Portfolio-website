@@ -1,0 +1,19 @@
+module.exports = {
+  root: true,
+  env: { browser: true, es2020: true },
+  extends: [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react-hooks/recommended",
+  ],
+  ignorePatterns: ["dist", ".eslintrc.cjs"],
+  parser: "@typescript-eslint/parser",
+  plugins: ["react-refresh"],
+  rules: {
+    "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+  },
+  overrides: [
+    // Les fichiers de contexte exportent le contexte et son provider : sans effet hors du rechargement à chaud
+    { files: ["src/components/context/**"], rules: { "react-refresh/only-export-components": "off" } },
+  ],
+};
