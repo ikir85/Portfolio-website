@@ -3,6 +3,12 @@ import { useAccordion } from "../../components/context/AccordionContext";
 import { ThemeContext } from "../../components/context/themeContext";
 import AccordionHPContent from "./accordionHPContent";
 import PhotoSiteLink from "../../components/Links/PhotoSiteLink";
+import DownloadLink from "../../components/Links/DowlnloadLink";
+import pdfCV from "../../assets/pdf/CV_Ndinga_11_26.pdf";
+
+// Bouton du CV, en dernier point du bloc Web (texte blanc : fond bleu en mobile, panneau sombre sur ordinateur)
+const cvButtonClass =
+  "inline-flex items-center gap-2 self-start rounded-full border border-white/80 bg-white/10 px-5 py-2.5 font-inter text-sm font-medium text-white transition-all duration-200 hover:bg-white hover:text-editorial-black";
 
 interface AccordionPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   index: number;
@@ -197,7 +203,13 @@ export default function Accordion() {
             "Git · Figma · Docker · Bolt CMS",
           ]}
           accent
-        />
+        >
+          <DownloadLink
+            className={cvButtonClass}
+            fileName="CV_Riki_Ndinga.pdf"
+            fileUrl={pdfCV}
+          />
+        </MobileSection>
         <MobileSection
           number="02"
           title="Photographie"
@@ -358,6 +370,11 @@ export default function Accordion() {
                   ))}
                 </div>
               </div>
+              <DownloadLink
+                className={cvButtonClass}
+                fileName="CV_Riki_Ndinga.pdf"
+                fileUrl={pdfCV}
+              />
             </div>
           </AccordionHPContent>
         </AccordionPanel>
