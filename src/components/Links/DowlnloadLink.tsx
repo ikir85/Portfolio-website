@@ -1,15 +1,20 @@
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-interface DownloadLinkProps extends React.HTMLAttributes<HTMLLinkElement> {
+interface DownloadLinkProps {
   fileName: string;
   fileUrl: string;
+  className?: string;
 }
 
-export default function DownloadLink({ fileName, fileUrl }: DownloadLinkProps) {
+export default function DownloadLink({
+  fileName,
+  fileUrl,
+  className = "text-xl text-black hover:underline",
+}: DownloadLinkProps) {
   return (
     <a
-      className="text-xl text-black hover:underline"
+      className={className}
       href={fileUrl}
       download={fileName}
     >
