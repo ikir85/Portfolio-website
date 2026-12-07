@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { imageDisplay } from "../../dataTable/imageData";
+import { imageDisplay } from "../../../dataTable/imageData";
 
 const MainImgDisplay: Record<imageDisplay, string> = {
   portrait: "w-1/3",
@@ -31,7 +31,7 @@ export default function ImageHP({
       onMouseLeave={() => setImageHover(false)}
     >
       <img
-        className="cursor-pointer transition-opacity group-hover:opacity-20"
+        className="cursor-pointer p-0 transition-opacity group-hover:opacity-20"
         src={src}
         alt={alt}
         {...props}

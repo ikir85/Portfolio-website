@@ -2,12 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Full-height layout */
+html,
+body,
+#root {
+  @apply h-full;
+}
+
+/* Legacy utility (kept for compatibility) */
 .inverted-text {
   position: relative;
   z-index: 1;
   background-color: transparent;
 }
-
 .inverted-text::before {
   content: "";
   position: absolute;
@@ -17,4 +24,34 @@
   bottom: 0;
   z-index: -1;
   backdrop-filter: invert(1);
+}
+
+/* ── Editorial nav link with animated underline ── */
+@layer components {
+  .nav-link {
+    @apply relative text-sm font-medium uppercase tracking-editorial transition-colors duration-200;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-[2px] w-0 bg-accent transition-all duration-300;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  .nav-link-active {
+    @apply font-bold text-accent;
+  }
+  .nav-link-active::after {
+    @apply w-full;
+  }
+
+  /* Label style: small caps */
+  .label-sm {
+    @apply text-xs font-semibold uppercase tracking-editorial opacity-60;
+  }
+
+  /* Accent bar decoration */
+  .accent-bar {
+    @apply block h-1 w-10 bg-accent;
+  }
 }

@@ -1,89 +1,91 @@
-import { useEffect, useRef } from "react";
-import Parallax from "./parallax";
+import ProjectInfo from "./ProjectInfo";
+import PhotoSiteLink from "../../components/Links/PhotoSiteLink";
+import { Link } from "react-router-dom";
+import projects from "../../dataTable/webProject";
 
-const projectSections = [
-  {
-    title: "Les archives",
-    description: "e-commerce, catalogue",
-    imageBackground:
-      "https://images.unsplash.com/photo-1707574133815-f52116ad01c2?q=80&w=3020&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    imageProject: "http://rikitinoza.com/cv/img/lesarchives.png",
-  },
-  {
-    title: "Cargo Collective",
-    description: "Portfolio photos, interactive project",
-    imageBackground:
-      "https://images.pexels.com/photos/691668/pexels-photo-691668.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    imageProject: "http://rikitinoza.com/cv/img/rikitinoza-cargo.png",
-  },
-] as const;
+const techStack = [
+  "HTML",
+  "CSS",
+  "Tailwind",
+  "JavaScript",
+  "TypeScript",
+  "PHP",
+  "React",
+  "Twig",
+  "WordPress",
+  "Woocomerce",
+  "Elementor",
+  "Bolt CMS",
+  "Payload CMS",
+];
 
 export default function WebProject() {
-  const cardRef = useRef<HTMLDivElement>(null!);
-
-  useEffect(() => {
-    //const elementInfo = cardRef.current.getBoundingClientRect();
-    const scrollHandle = () => {
-      //console.log(elementInfo.left.toFixed());
-      const postionLeft = 596;
-      cardRef.current.style.left = `-${(postionLeft - window.scrollY) * 0.5}px`;
-    };
-
-    window.addEventListener("scroll", scrollHandle);
-
-    return () => {
-      window.removeEventListener("scroll", scrollHandle);
-    };
-  }, []);
-
-  const onClickPosition = () => {
-    const position = cardRef.current.getBoundingClientRect();
-    console.log(position);
-  };
-
   return (
-    <>
-      <div className="flex flex-col justify-center">
-        <div className="flex pt-20">
-          <div className="z-0 h-[650px] w-1/2 bg-black"></div>
-          <div className="relative flex w-1/2 flex-col bg-white p-6">
-            <div className="flex flex-col pt-10">
-              <p className="text-6xl text-black">Stacks *</p>
-              <div className="flex"></div>
-            </div>
-            <div
-              ref={cardRef}
-              onClick={onClickPosition}
-              className="absolute bottom-0 left-[-298px] z-10 flex h-60 w-full items-center justify-center bg-white"
+    <div className="flex h-full flex-col gap-12 px-6 py-12 md:px-12 lg:px-20">
+      {/* Header */}
+      <div className="max-w-2xl">
+        <span className="label-sm mb-4 block">Développement</span>
+        <h1 className="mb-4 font-syne text-5xl font-black leading-none tracking-tighter md:text-7xl">
+          Projets web
+        </h1>
+        <span className="accent-bar mb-6" />
+        {/* Stack badges */}
+        <div className="flex flex-wrap gap-2">
+          {techStack.map((tech) => (
+            <span
+              key={tech}
+              className="border-current/20 rounded border px-3 py-1 font-inter text-xs font-medium tracking-wide opacity-60 transition-all duration-200 hover:border-accent hover:text-accent hover:opacity-100"
             >
-              <h1 className="text-center text-7xl font-bold text-black">
-                Projet web
-              </h1>
-            </div>
-          </div>
+              {tech}
+            </span>
+          ))}
         </div>
-        {projectSections.map((projectSection, index) => (
-          <Parallax
-            key={projectSection.title}
-            imageBackground={projectSection.imageBackground}
-            side={index % 2 ? "left" : "right"}
-          >
-            <div className="parallax-content z-10 flex flex-col gap-10 p-8 text-white">
-              <div className="mt-6 flex flex-col items-center justify-center gap-2">
-                <h1 className="text-5xl">{projectSection.title}</h1>
-                <p className="text-3xl">{projectSection.description}</p>
-              </div>
-              <div
-                className={`flex ${index % 2 ? "flex-row-reverse" : ""} gap-10`}
-              >
-                <div className="w-1/2 overflow-hidden rounded-2xl border border-gray-200">
-                  <img src={projectSection.imageProject} className={`w-full`} />
-                </div>
-              </div>
-            </div>
-          </Parallax>
-        ))}
       </div>
-    </>
+
+      {/* Projects grid */}
+      <div className="grid gap-10 md:grid-cols-2">
+        {/* React projects */}
+        <div>
+          <span className="label-sm mb-5 block">Pratiques React</span>
+          <ul className="flex flex-col gap-3">
+            {projects.map((project) => (
+              <li key={project.id}>
+                <Link
+                  className="group flex items-center gap-3 font-inter text-base transition-colors duration-200 hover:text-accent"
+                  to={`/webProject/${project.id}`}
+                >
+                  <span className="h-px w-4 bg-current opacity-30 transition-all duration-200 group-hover:w-6 group-hover:bg-accent group-hover:opacity-100" />
+                  {project.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Real websites */}
+        <div>
+          <span className="label-sm mb-5 block">Sites récents</span>
+          <ul className="flex flex-col gap-6">
+            <li>
+              <PhotoSiteLink />
+            </li>
+            <li>
+              <ProjectInfo
+                title="Ninaé studio — Site e-commerce"
+                projectLink="https://ninae-studio.com/"
+                techno="Custom Theme WordPress · Tailwind · JS"
+              />
+            </li>
+            <li>
+              <ProjectInfo
+                title="Les Archives — Site e-commerce"
+                projectLink="https://lesarchives.net/"
+                techno="Custom Theme WordPress · Elementor · Woocomerce · Stripe · Tailwind · JS"
+              />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }

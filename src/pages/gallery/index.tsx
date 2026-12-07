@@ -1,26 +1,37 @@
-import { Link } from "react-router-dom";
-import { images } from "../../dataTable/imageData";
 import "react-slideshow-image/dist/styles.css";
+import TumblrPosts from "./TumblrPosts";
+import { useContext } from "react";
+import { ThemeContext } from "../../components/context/themeContext";
 
 export default function GalleryList() {
+  const { theme } = useContext(ThemeContext);
   return (
     <>
-      <div className="columns-1 gap-5 pt-52 sm:columns-2 sm:gap-6 md:columns-3 lg:columns-4 [&>div:not(:first-child)]:mt-8">
-        {images.map((galleryImages) => (
-          <div className="group relative">
-            <img
-              className="h-auto w-fit object-cover group-hover:opacity-20"
-              src={galleryImages.file}
-              alt={galleryImages.name}
-            />
-            <Link
-              to={galleryImages.link}
-              className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-6xl text-black hover:text-gray-600 group-hover:block"
-            >
-              {galleryImages.name}
-            </Link>
-          </div>
-        ))}
+      <div
+        className={`px-4 pt-20 md:px-20 md:pt-52 flex flex-col gap-8 ${theme === "light" ? "bg-white" : "bg-black text-white"}`}
+      >
+        <div className="flex flex-col gap-6">
+          <h3 className="text-3xl font-medium">Portfolio photo</h3>
+          <ul className="flex flex-col gap-4 space-y-1 text-lg font-bold">
+            <li>
+              <a
+                className="hover:underline"
+                href="https://cargocollective.com/riki-tinoza"
+              >
+                cargocollective.com/riki-tinoza
+              </a>
+            </li>
+            <li>
+              <a
+                className="hover:underline"
+                href="https://riki-tinoza.tumblr.com/"
+              >
+                riki-tinoza.tumblr.com/
+              </a>
+            </li>
+          </ul>
+        </div>
+        <TumblrPosts />
       </div>
     </>
   );
