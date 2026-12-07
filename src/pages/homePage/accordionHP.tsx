@@ -245,7 +245,7 @@ export default function Accordion() {
                   {[
                     {
                       label: "photo.rikitinoza.com",
-                      detail: "Site gallerie photo",
+                      detail: "Site galerie photo",
                     },
                     {
                       label: "ninae-studio.com",
