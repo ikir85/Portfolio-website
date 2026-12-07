@@ -1,23 +1,24 @@
 import { z } from "zod";
 
-const invalid_type_error = "Valeur saisie invalide";
-const required_error = "Ce champs est requis";
+// zod 4 : un seul message d'erreur de type (champ absent ou valeur invalide)
+const error = (issue: { input: unknown }) =>
+  issue.input === undefined ? "Ce champ est requis" : "Valeur saisie invalide";
 
 export const datasetSchema = z.object({
   name: z
-    .string({ invalid_type_error, required_error })
+    .string({ error })
     .min(1, "requis")
     .min(3, "Valeur trop courte"),
   email: z
-    .string({ invalid_type_error, required_error })
-    .email("Rensignez une adresse mail valide")
+    .string({ error })
+    .email("Renseignez une adresse mail valide")
     .min(1, "Valeur trop courte"),
   object: z
-    .string({ invalid_type_error, required_error })
+    .string({ error })
     .max(100)
     .min(1, "Valeur trop courte"),
   message: z
-    .string({ invalid_type_error, required_error })
+    .string({ error })
     .max(170)
     .min(1, "Valeur trop courte"),
 });

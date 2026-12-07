@@ -325,7 +325,7 @@ export default function Accordion() {
                     "Tailwind",
                     "PHP / Twig",
                     "WordPress",
-                    "Woocomerce",
+                    "WooCommerce",
                     "Elementor",
                   ].map((s) => (
                     <span

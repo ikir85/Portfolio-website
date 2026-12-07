@@ -3,10 +3,12 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ThemeContext } from "../components/context/themeContext";
 import { useContext } from "react";
+import usePageMeta from "../hooks/usePageMeta";
 
 const Layout = () => {
   const { theme } = useContext(ThemeContext);
   const isLight = theme === "light";
+  usePageMeta();
 
   return (
     // Mobile : hauteur libre (min-h-screen) pour que le footer suive le contenu.
