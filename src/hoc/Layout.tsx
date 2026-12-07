@@ -9,10 +9,14 @@ const Layout = () => {
   const isLight = theme === "light";
 
   return (
-    <div className={`duration-300s flex h-screen flex-col transition-colors`}>
+    // Mobile : hauteur libre (min-h-screen) pour que le footer suive le contenu.
+    // Desktop : hauteur fixe, nécessaire à l'accordéon de la page d'accueil.
+    <div
+      className={`duration-300s flex min-h-screen flex-col transition-colors md:h-screen`}
+    >
       <Navbar />
       <main
-        className={`relative h-full flex-grow ${
+        className={`relative flex-grow md:h-full ${
           isLight
             ? "bg-white text-editorial-black"
             : "bg-editorial-black text-white"
