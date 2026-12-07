@@ -8,10 +8,14 @@ interface Props {
 export const NavbarElement = ({ href, name }: Props) => {
   return (
     <NavLink
-      className={({ isActive }) =>
-        `${isActive ? "text-lg font-bold" : "text-lg"} dark:text-white`
-      }
       to={href}
+      className={({ isActive }) =>
+        `nav-link ${
+          isActive
+            ? "nav-link-active text-accent"
+            : "dark:text-white text-editorial-black hover:text-accent"
+        }`
+      }
     >
       {name}
     </NavLink>

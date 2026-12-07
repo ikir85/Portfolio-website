@@ -1,23 +1,27 @@
 import imageRight from "../../assets/img/surfer_image.jpeg";
-import pdfCV from "../../assets/pdf/NDINGA_CV_24.pdf";
+import pdfCV from "../../assets/pdf/cv_NDINGA_09-25.pdf";
 import DownloadLink from "../../components/Links/DowlnloadLink";
 
 export default function RightSection() {
   return (
-    <div className="relative hidden flex-1 items-center justify-center bg-gray-100 sm:flex">
+    <div className="relative hidden flex-1 overflow-hidden sm:flex">
+      {/* Full-cover image */}
       <img
         src={imageRight}
-        alt="Surfing"
+        alt="Riki Tinoza"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute right-0 top-0 p-8">
-        <nav className="flex gap-8 text-lg">
-          <DownloadLink
-            className="underline"
-            fileName="Cv-Web_NDINGA"
-            fileUrl={pdfCV}
-          />
-        </nav>
+
+      {/* Dark gradient overlay for editorial look */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/50" />
+
+      {/* CV download — bottom right */}
+      <div className="absolute bottom-0 right-0 z-10 p-8">
+        <DownloadLink
+          className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/10 px-5 py-2.5 font-inter text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-editorial-black"
+          fileName="Cv-Web_NDINGA"
+          fileUrl={pdfCV}
+        />
       </div>
     </div>
   );

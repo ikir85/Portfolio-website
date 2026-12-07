@@ -6,18 +6,22 @@ import { useContext } from "react";
 
 const Layout = () => {
   const { theme } = useContext(ThemeContext);
+  const isLight = theme === "light";
+
   return (
-    <>
-      <div className="flex h-full flex-col">
-        <Navbar />
-        <main
-          className={`relative flex-grow bg-gray-200 ${theme === "light" ? "bg-white" : "bg-black text-white"}`}
-        >
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
-    </>
+    <div className={`duration-300s flex h-screen flex-col transition-colors`}>
+      <Navbar />
+      <main
+        className={`relative h-full flex-grow ${
+          isLight
+            ? "bg-white text-editorial-black"
+            : "bg-editorial-black text-white"
+        }`}
+      >
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   );
 };
 

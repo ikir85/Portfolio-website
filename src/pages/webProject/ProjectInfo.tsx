@@ -1,21 +1,39 @@
-import { Link } from "react-router-dom";
-
-interface props {
+interface Props {
   title: string;
   projectLink: string;
   techno?: string;
 }
 
-export default function ProjectInfo({ title, projectLink, techno }: props) {
+export default function ProjectInfo({ title, projectLink, techno }: Props) {
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-lg font-bold text-slate-700 md:text-xl">
+    <div className="flex flex-col gap-1.5">
+      <span className="font-syne font-bold text-base md:text-lg tracking-tight">
         {title}
       </span>
-      <Link className="hover:text-gray-500" to={`${projectLink}`}>
+      <a
+        href={projectLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-inter text-sm text-accent hover:text-accent-hover transition-colors duration-200 flex items-center gap-1"
+      >
         {projectLink}
-      </Link>
-      <span>{techno}</span>
+        <svg
+          className="w-3 h-3 opacity-60"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M7 17L17 7M17 7H7M17 7v10"
+          />
+        </svg>
+      </a>
+      {techno && (
+        <span className="font-inter text-xs opacity-50">{techno}</span>
+      )}
     </div>
   );
 }

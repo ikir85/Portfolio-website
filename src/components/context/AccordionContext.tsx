@@ -3,8 +3,6 @@ import { createContext, useContext, useState, ReactNode } from "react";
 type AccordionContextType = {
   openIndex: number;
   setOpenIndex: (index: number) => void;
-  translations: Record<number, string>;
-  setTranslations: React.Dispatch<React.SetStateAction<Record<number, string>>>;
 };
 
 const AccordionContext = createContext<AccordionContextType | undefined>(
@@ -13,12 +11,9 @@ const AccordionContext = createContext<AccordionContextType | undefined>(
 
 export const AccordionProvider = ({ children }: { children: ReactNode }) => {
   const [openIndex, setOpenIndex] = useState(2);
-  const [translations, setTranslations] = useState<Record<number, string>>({});
 
   return (
-    <AccordionContext.Provider
-      value={{ openIndex, setOpenIndex, translations, setTranslations }}
-    >
+    <AccordionContext.Provider value={{ openIndex, setOpenIndex }}>
       {children}
     </AccordionContext.Provider>
   );
