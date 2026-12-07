@@ -6,9 +6,9 @@ import PhotoSiteLink from "../../components/Links/PhotoSiteLink";
 import DownloadLink from "../../components/Links/DowlnloadLink";
 import pdfCV from "../../assets/pdf/CV_Ndinga_11_26.pdf";
 
-// Bouton du CV, en dernier point du bloc Web (texte blanc : fond bleu en mobile, panneau sombre sur ordinateur)
+// Lien du CV, en dernier point du bloc Web : texte blanc souligné (fond bleu en mobile, panneau coloré sur ordinateur)
 const cvButtonClass =
-  "inline-flex items-center gap-2 self-start rounded-full border border-white/80 bg-white/10 px-5 py-2.5 font-inter text-sm font-medium text-white transition-all duration-200 hover:bg-white hover:text-editorial-black";
+  "inline-flex items-center gap-2 self-start font-inter text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 transition-colors duration-200 hover:decoration-white";
 
 interface AccordionPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   index: number;

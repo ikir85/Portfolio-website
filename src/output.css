@@ -1629,6 +1629,18 @@ video {
   color: rgb(82 82 91 / var(--tw-text-opacity, 1));
 }
 
+.underline {
+  text-decoration-line: underline;
+}
+
+.decoration-white\/60 {
+  text-decoration-color: rgb(255 255 255 / 0.6);
+}
+
+.underline-offset-4 {
+  text-underline-offset: 4px;
+}
+
 .opacity-0 {
   opacity: 0;
 }
@@ -1835,6 +1847,10 @@ body,
 
 .hover\:underline:hover {
   text-decoration-line: underline;
+}
+
+.hover\:decoration-white:hover {
+  text-decoration-color: #fff;
 }
 
 .hover\:opacity-100:hover {
