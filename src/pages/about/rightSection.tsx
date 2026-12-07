@@ -1,5 +1,5 @@
 import imageRight from "../../assets/img/surfer_image.jpeg";
-import pdfCV from "../../assets/pdf/cv_NDINGA_09-25.pdf";
+import pdfCV from "../../assets/pdf/CV_Ndinga_11_26.pdf";
 import DownloadLink from "../../components/Links/DowlnloadLink";
 
 export default function RightSection() {
