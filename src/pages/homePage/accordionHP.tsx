@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { useAccordion } from "../../components/context/AccordionContext";
 import { ThemeContext } from "../../components/context/themeContext";
 import AccordionHPContent from "./accordionHPContent";
+import PhotoSiteLink from "../../components/Links/PhotoSiteLink";
 
 interface AccordionPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   index: number;
@@ -135,6 +136,7 @@ interface MobileSectionProps {
   title: string;
   items: string[];
   accent?: boolean;
+  children?: React.ReactNode;
 }
 
 const MobileSection = ({
@@ -142,6 +144,7 @@ const MobileSection = ({
   title,
   items,
   accent,
+  children,
 }: MobileSectionProps) => (
   <div
     className={`rounded-2xl p-6 ${
@@ -164,6 +167,7 @@ const MobileSection = ({
         </li>
       ))}
     </ul>
+    {children && <div className="mt-6">{children}</div>}
   </div>
 );
 
@@ -198,7 +202,9 @@ export default function Accordion() {
           number="02"
           title="Photographie"
           items={["Photographe en studio", "Portraitiste"]}
-        />
+        >
+          <PhotoSiteLink />
+        </MobileSection>
         <MobileSection
           number="03"
           title="Actualités"
@@ -283,6 +289,8 @@ export default function Accordion() {
                   </li>
                 ))}
               </ul>
+
+              <PhotoSiteLink />
 
               <a
                 href="https://riki-tinoza.tumblr.com/"

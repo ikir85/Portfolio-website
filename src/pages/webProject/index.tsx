@@ -1,4 +1,5 @@
 import ProjectInfo from "./ProjectInfo";
+import PhotoSiteLink from "../../components/Links/PhotoSiteLink";
 import { Link } from "react-router-dom";
 import projects from "../../dataTable/webProject";
 
@@ -88,6 +89,12 @@ export default function WebProject() {
             </li>*/}
           </ul>
         </div>
+      </div>
+
+      {/* Photographie */}
+      <div className="max-w-2xl">
+        <span className="label-sm mb-5 block">Photographie</span>
+        <PhotoSiteLink />
       </div>
     </div>
   );
