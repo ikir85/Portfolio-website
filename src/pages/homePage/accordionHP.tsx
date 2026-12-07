@@ -244,11 +244,14 @@ export default function Accordion() {
                 <ul className="flex flex-col gap-1.5">
                   {[
                     {
+                      label: "photo.rikitinoza.com",
+                      detail: "Site gallerie photo",
+                    },
+                    {
                       label: "ninae-studio.com",
                       detail: "Site vitrine sur mesure",
                     },
                     { label: "lesarchives.net", detail: "Site e-commerce" },
-                    { label: "by-gregoire.com", detail: "Site vitrine" },
                   ].map(({ label, detail }) => (
                     <li key={label} className="flex items-start gap-2">
                       <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />

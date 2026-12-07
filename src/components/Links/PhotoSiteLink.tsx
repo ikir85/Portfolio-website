@@ -11,7 +11,7 @@ interface PhotoSiteLinkProps {
  */
 export default function PhotoSiteLink({
   title = "Portfolio photo",
-  description = "Mon travail photographique, présenté série par série : portraits en studio et projets personnels.",
+  description = "Site web gallerie photo, avec dashboard d'administration pour la gestion des séries et des images.",
   className = "",
 }: PhotoSiteLinkProps) {
   return (

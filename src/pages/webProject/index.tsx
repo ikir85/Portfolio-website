@@ -67,6 +67,9 @@ export default function WebProject() {
           <span className="label-sm mb-5 block">Sites récents</span>
           <ul className="flex flex-col gap-6">
             <li>
+              <PhotoSiteLink />
+            </li>
+            <li>
               <ProjectInfo
                 title="Ninaé studio — Site e-commerce"
                 projectLink="https://ninae-studio.com/"
@@ -80,21 +83,8 @@ export default function WebProject() {
                 techno="Custom Theme WordPress · Elementor · Woocomerce · Stripe · Tailwind · JS"
               />
             </li>
-            {/* <li>
-              <ProjectInfo
-                title="By-Grégoire — Site vitrine"
-                projectLink="https://by-gregoire.com"
-                techno="Custom Theme WordPress · Tailwind · JS"
-              />
-            </li>*/}
           </ul>
         </div>
-      </div>
-
-      {/* Photographie */}
-      <div className="max-w-2xl">
-        <span className="label-sm mb-5 block">Photographie</span>
-        <PhotoSiteLink />
       </div>
     </div>
   );
