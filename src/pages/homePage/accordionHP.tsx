@@ -207,6 +207,7 @@ export default function Accordion() {
           <DownloadLink
             className={cvButtonClass}
             fileName="CV_Riki_Ndinga.pdf"
+            showIcon={false}
             fileUrl={pdfCV}
           />
         </MobileSection>
@@ -373,6 +374,7 @@ export default function Accordion() {
               <DownloadLink
                 className={cvButtonClass}
                 fileName="CV_Riki_Ndinga.pdf"
+                showIcon={false}
                 fileUrl={pdfCV}
               />
             </div>
